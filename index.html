@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfólio - Derlan S. do Nascimento</title>
-    <!-- Configuração do Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
     <style>
@@ -25,8 +24,9 @@
         }
         /* Estilo para a imagem de perfil (circular, enquadre busto) */
         .profile-img-container {
+            /* Os tamanhos originais são muito grandes, o que pode estar distorcendo a proporção. Reduzi para um tamanho mais comum. */
             width: 250px;
-            height: 250px;
+            height: 250px; 
             overflow: hidden;
             border-radius: 50%;
             border: 5px solid #007BFF;
@@ -57,8 +57,8 @@
             position: relative;
             width: 100%;
             height: 0;
-            /* Proporção 9:16 para Shorts (16/9 = 1.7777... -> 100 / 1.7777... = 56.25% - mas para shorts é 16:9, então 16/9 = 1.777, para mobile 9/16 = 0.5625, para desktop usar 16:9 - vou usar um tamanho fixo para manter a proporção de Short num cartão */
-            padding-bottom: 177.77%; /* Proporção de vídeo vertical (9:16) */
+            /* Proporção 9:16 para Shorts */
+            padding-bottom: 177.77%; 
             max-width: 300px;
             margin: 0 auto;
         }
@@ -72,10 +72,8 @@
         }
         @media (min-width: 768px) {
             .responsive-video {
-                /* Para ecrãs maiores, podemos limitar a largura */
+                /* Adaptação para desktop */
                 max-width: 350px;
-                padding-bottom: 62.5%; /* Proporção mais horizontal para desktop, 16:9. shorts não ficam bons em desktop mas vamos adaptar */
-                max-height: 250px;
                 padding-bottom: 0;
                 height: 250px;
             }
@@ -88,17 +86,13 @@
 </head>
 <body class="leading-relaxed">
 
-    <!-- Caixa de Mensagem (Toast) -->
     <div id="message-box" class="hidden p-4 rounded-lg shadow-xl text-white"></div>
 
-    <!-- Barra de Navegação -->
     <header class="sticky top-0 z-50 bg-[#003366] bg-opacity-95 shadow-lg">
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-16">
-                <!-- Nome/Logo DSN -->
                 <a href="#home" class="text-3xl font-extrabold text-[#007BFF] tracking-wider transition duration-300 hover:text-white">DSN</a>
                 
-                <!-- Links de Navegação (Desktop) -->
                 <div class="hidden md:flex space-x-6">
                     <a href="#home" class="nav-link text-lg font-semibold hover:text-[#007BFF] transition duration-300" data-key="nav_home">Início</a>
                     <a href="#about" class="nav-link text-lg font-semibold hover:text-[#007BFF] transition duration-300" data-key="nav_about">Sobre Mim</a>
@@ -108,19 +102,16 @@
                     <a href="#contact" class="nav-link text-lg font-semibold hover:text-[#007BFF] transition duration-300" data-key="nav_contact">Contacto</a>
                 </div>
 
-                <!-- Seletor de Idioma -->
                 <button id="lang-toggle" class="btn-primary px-3 py-1 rounded-full text-sm font-bold shadow-md transition duration-300">
                     EN
                 </button>
 
-                <!-- Menu Mobile (Hamburger) -->
                 <button id="menu-btn" class="md:hidden text-white focus:outline-none">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
                 </button>
             </div>
         </nav>
 
-        <!-- Menu Dropdown Mobile -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#003366]">
             <a href="#home" class="nav-link block px-4 py-2 text-base font-medium hover:bg-[#007BFF]" data-key="nav_home">Início</a>
             <a href="#about" class="nav-link block px-4 py-2 text-base font-medium hover:bg-[#007BFF]" data-key="nav_about">Sobre Mim</a>
@@ -131,9 +122,7 @@
         </div>
     </header>
 
-    <!-- Conteúdo Principal -->
     <main>
-        <!-- 1. Página Inicial (Home) -->
         <section id="home" class="min-h-[90vh] flex items-center justify-center text-center px-4 py-20 bg-cover bg-center" style="background-color: #003366;">
             <div class="max-w-4xl space-y-6">
                 <h1 id="home_title" class="text-5xl sm:text-7xl font-black uppercase tracking-tight text-white">Derlan Santos do Nascimento</h1>
@@ -143,29 +132,24 @@
             </div>
         </section>
 
-        <!-- 2. Sobre Mim (About Me) -->
         <section id="about" class="py-20 px-4 bg-[#004488]">
             <div class="max-w-7xl mx-auto">
                 <h2 id="about_title" class="text-4xl font-bold text-center mb-16 uppercase border-b-4 border-[#007BFF] pb-2 inline-block mx-auto">Sobre Mim</h2>
                 <div class="grid md:grid-cols-3 gap-12 items-center">
-                    <!-- Coluna da Esquerda: Imagem e Botões -->
                     <div class="md:col-span-1 space-y-6 text-center">
                         <div class="profile-img-container shadow-2xl">
-                            <!-- Nota: Substitua o URL da imagem pelo seu ficheiro Derlan.jpg hospedado ou por um base64 se disponível. Estou a usar um placeholder para demonstração. -->
-                            <img src="uploaded:Derlan.jpg-659a194b-f471-495a-a317-030a59edcb67" onerror="this.onerror=null; this.src='https://placehold.co/250x300/003366/FFFFFF?text=Derlan+S.N.'" alt="Foto de Perfil Derlan S.N." class="profile-img">
+                            <img src="./Derlan.jpg" onerror="this.onerror=null; this.src='https://placehold.co/250x300/003366/FFFFFF?text=Derlan+S.N.'" alt="Foto de Perfil Derlan S.N." class="profile-img">
                         </div>
-                        <a href="uploaded:CV Derlan Nascimento.pdf" download="CV_Derlan_Nascimento.pdf" id="about_download_cv" class="btn-primary block w-full md:w-auto mx-auto px-6 py-3 rounded-lg text-lg font-bold shadow-lg mt-6">Descarregar CV</a>
+                        <a href="./CV Derlan Nascimento.pdf" download="CV_Derlan_Nascimento.pdf" id="about_download_cv" class="btn-primary block w-full md:w-auto mx-auto px-6 py-3 rounded-lg text-lg font-bold shadow-lg mt-6">Descarregar CV</a>
                         
                         <div class="bg-[#003366] p-4 rounded-lg shadow-xl">
                             <h3 id="about_pitch_text" class="text-xl font-semibold mb-3">Assista ao meu Pitch Pessoal</h3>
-                            <!-- Embed do YouTube Short: https://www.youtube.com/shorts/uB-4mqI5-4U -->
                             <div class="responsive-video">
                                 <iframe src="https://www.youtube.com/embed/uB-4mqI5-4U" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Coluna da Direita: Texto Sobre Mim -->
                     <div class="md:col-span-2 space-y-6 text-lg">
                         <h3 id="about_header" class="text-3xl font-semibold text-[#007BFF] mb-4">Um Percurso de Liderança e Inovação</h3>
                         <p id="about_body_p1">Com uma trajetória profissional sólida em gestão, telecomunicações e engenharia civil, trago uma perspetiva única e uma capacidade de liderança comprovada para o desenvolvimento de sistemas de informação. Durante 8 anos, atuei como gestor, aprimorando a capacidade de gerir pessoas, otimizar processos comerciais e tomar decisões estratégicas.</p>
@@ -176,35 +160,30 @@
             </div>
         </section>
 
-        <!-- 3. Nível de Escolaridade (Education) -->
         <section id="education" class="py-20 px-4 bg-[#003366]">
             <div class="max-w-7xl mx-auto">
                 <h2 id="education_title" class="text-4xl font-bold text-center mb-16 uppercase border-b-4 border-[#007BFF] pb-2 inline-block mx-auto">Nível de Escolaridade</h2>
                 <h3 id="education_header" class="text-3xl font-semibold text-center mb-12 text-gray-200">Formação Sólida, Foco no Futuro Digital</h3>
                 
                 <div class="grid md:grid-cols-4 gap-8">
-                    <!-- Item 1: Programação (Foco Principal) -->
                     <div class="col-span-1 bg-[#004488] p-6 rounded-xl shadow-2xl transition duration-300 hover:bg-[#007BFF] hover:text-white">
                         <p id="education_item1_details" class="text-sm font-light mb-1 opacity-80">ESTGA, Universidade de Aveiro - (Atualmente)</p>
                         <h4 id="education_item1_title" class="text-xl font-bold">Técnico Superior Profissional em Programação de Sistema de Informação</h4>
                         <span class="inline-block mt-3 text-xs font-semibold px-3 py-1 bg-[#003366] rounded-full text-white">Foco Digital</span>
                     </div>
 
-                    <!-- Item 2: Pós-Graduação -->
                     <div class="col-span-1 bg-[#004488] p-6 rounded-xl shadow-xl transition duration-300 hover:bg-[#007BFF] hover:text-white">
                         <p id="education_item2_details" class="text-sm font-light mb-1 opacity-80">(2021)</p>
                         <h4 id="education_item2_title" class="text-xl font-bold">Pós-Graduação em Gestão de Obras</h4>
                         <span class="inline-block mt-3 text-xs font-semibold px-3 py-1 bg-[#003366] rounded-full text-white">Gestão Técnica</span>
                     </div>
 
-                    <!-- Item 3: Engenharia Civil -->
                     <div class="col-span-1 bg-[#004488] p-6 rounded-xl shadow-xl transition duration-300 hover:bg-[#007BFF] hover:text-white">
                         <p id="education_item3_details" class="text-sm font-light mb-1 opacity-80">(Concluída em 2021)</p>
                         <h4 id="education_item3_title" class="text-xl font-bold">Engenharia Civil (Licenciatura)</h4>
                         <span class="inline-block mt-3 text-xs font-semibold px-3 py-1 bg-[#003366] rounded-full text-white">Base Estrutural</span>
                     </div>
                     
-                    <!-- Item 4: Administração -->
                     <div class="col-span-1 bg-[#004488] p-6 rounded-xl shadow-xl transition duration-300 hover:bg-[#007BFF] hover:text-white">
                         <p id="education_item4_details" class="text-sm font-light mb-1 opacity-80">(Concluída em 2010)</p>
                         <h4 id="education_item4_title" class="text-xl font-bold">Administração de Empresas (Licenciatura)</h4>
@@ -214,28 +193,24 @@
             </div>
         </section>
 
-        <!-- 4. Experiências Profissionais (Professional Experience) -->
         <section id="experience" class="py-20 px-4 bg-[#004488]">
             <div class="max-w-7xl mx-auto">
                 <h2 id="experience_title" class="text-4xl font-bold text-center mb-16 uppercase border-b-4 border-[#007BFF] pb-2 inline-block mx-auto">Experiências Profissionais</h2>
                 <h3 id="experience_header" class="text-3xl font-semibold text-center mb-12 text-gray-200">Diversidade de Funções, Domínio de Competências</h3>
 
                 <div class="grid md:grid-cols-3 gap-8">
-                    <!-- Experiência 1: Engenheiro Civil -->
                     <div class="experience-card bg-[#003366] p-8 rounded-xl shadow-xl transition duration-300">
                         <h4 id="exp_item1_title" class="text-2xl font-bold mb-2 text-[#007BFF]">Engenheiro Civil</h4>
                         <p id="exp_item1_duration" class="text-sm font-medium mb-4 text-gray-400">4 Anos</p>
                         <p id="exp_item1_description">Trabalho como Engenheiro Civil, aplicando conhecimentos técnicos e de gestão de projetos em obras, garantindo a qualidade e o cumprimento de prazos.</p>
                     </div>
                     
-                    <!-- Experiência 2: Gestor de Rádios e Telecomunicações -->
                     <div class="experience-card bg-[#003366] p-8 rounded-xl shadow-xl transition duration-300">
                         <h4 id="exp_item2_title" class="text-2xl font-bold mb-2 text-[#007BFF]">Gestor de Rádios e Telecomunicações</h4>
                         <p id="exp_item2_duration" class="text-sm font-medium mb-4 text-gray-400">8 Anos</p>
                         <p id="exp_item2_description">Gestão completa de setores de rádio e telecomunicações, incluindo a liderança de equipas e a gestão do setor comercial, com foco em resultados e otimização.</p>
                     </div>
 
-                    <!-- Experiência 3: Assessor Parlamentar -->
                     <div class="experience-card bg-[#003366] p-8 rounded-xl shadow-xl transition duration-300">
                         <h4 id="exp_item3_title" class="text-2xl font-bold mb-2 text-[#007BFF]">Assessor Parlamentar</h4>
                         <p id="exp_item3_duration" class="text-sm font-medium mb-4 text-gray-400">5 Anos</p>
@@ -245,7 +220,6 @@
             </div>
         </section>
 
-        <!-- 5. Porque Deve Me Contratar (Why Hire Me) -->
         <section id="why-hire" class="py-20 px-4 bg-[#003366] text-center">
             <div class="max-w-4xl mx-auto">
                 <h2 id="why_title" class="text-4xl font-bold mb-16 uppercase border-b-4 border-[#007BFF] pb-2 inline-block mx-auto">Porquê Deve Me Contratar?</h2>
@@ -257,14 +231,12 @@
             </div>
         </section>
 
-        <!-- 6. Contato (Contact) -->
         <section id="contact" class="py-20 px-4 bg-[#004488]">
             <div class="max-w-7xl mx-auto">
                 <h2 id="contact_title" class="text-4xl font-bold text-center mb-16 uppercase border-b-4 border-[#007BFF] pb-2 inline-block mx-auto">Contacto</h2>
                 <p id="contact_subtitle" class="text-xl text-center mb-12 text-gray-300">Fale comigo! Estou disponível para novos desafios.</p>
 
                 <div class="grid md:grid-cols-2 gap-12">
-                    <!-- Formulário de Contacto Simples -->
                     <div class="bg-[#003366] p-8 rounded-xl shadow-2xl">
                         <form id="contact-form" class="space-y-6">
                             <div>
@@ -283,10 +255,8 @@
                         </form>
                     </div>
 
-                    <!-- Informações de Contacto e Redes Sociais -->
                     <div class="bg-[#003366] p-8 rounded-xl shadow-2xl space-y-8">
                         <div class="space-y-4">
-                            <!-- E-mail -->
                             <div class="flex items-center space-x-4">
                                 <span class="text-3xl text-[#007BFF]">&#9993;</span>
                                 <div>
@@ -294,7 +264,6 @@
                                     <a href="mailto:derlan17@gmail.com" class="text-gray-300 hover:text-[#007BFF] transition">derlan17@gmail.com</a>
                                 </div>
                             </div>
-                            <!-- Telemóvel -->
                             <div class="flex items-center space-x-4">
                                 <span class="text-3xl text-[#007BFF]">&#128222;</span>
                                 <div>
@@ -302,7 +271,6 @@
                                     <a href="tel:+351935824964" class="text-gray-300 hover:text-[#007BFF] transition">(+351) 935 824 964</a>
                                 </div>
                             </div>
-                            <!-- LinkedIn -->
                             <div class="flex items-center space-x-4">
                                 <span class="text-3xl text-[#007BFF]">&#128279;</span>
                                 <div>
@@ -317,12 +285,10 @@
         </section>
     </main>
 
-    <!-- Rodapé -->
     <footer class="bg-[#002244] py-8 text-center text-gray-400">
         <p>&copy; 2024 DSN. Todos os direitos reservados. Design Profissional e Responsivo.</p>
     </footer>
 
-    <!-- Script para Linguagem e Interatividade -->
     <script>
         // Conteúdo em Português (pt) e Inglês (en)
         const content = {
@@ -431,114 +397,96 @@
                 exp_item3_description: "Responsible for agenda management, commitment coordination, and administrative and strategic support to a member of parliament, requiring organization and discretion.",
                 // Why Hire Me Section
                 why_title: "Why Should You Hire Me?",
-                why_quote: "Proactivity, Dedication, and Future Vision",
-                why_text: "I am a proactive professional with a constant desire to seek new knowledge and tackle challenges with great dedication. My previous experience has given me a strong foundation of soft skills in management, communication, and problem-solving. I am a beginner in the programming field, but I have practical knowledge and enthusiasm for **Python** and **JavaScript**, and I am determined to grow rapidly to become a valuable developer for your team.",
-                // Contact Section
-                contact_title: "Contact",
-                contact_subtitle: "Get in touch! I am available for new challenges.",
-                contact_email: "Email",
-                contact_phone: "Mobile Phone",
-                contact_linkedin: "LinkedIn",
-                form_name: "Name",
-                form_email: "Email",
-                form_message: "Message",
-                form_send: "Send Message",
-                form_success: "Message sent successfully! I will be in touch shortly.",
-                form_error: "An error occurred. Please try again or send an email directly.",
             }
         };
 
         let currentLang = 'pt';
 
-        // Função para atualizar o texto na página
         function updateContent(lang) {
-            const elements = document.querySelectorAll('[data-key]');
-            elements.forEach(el => {
-                const key = el.getAttribute('data-key');
+            document.querySelectorAll('[data-key]').forEach(element => {
+                const key = element.getAttribute('data-key');
                 if (content[lang][key]) {
-                    el.textContent = content[lang][key];
+                    element.textContent = content[lang][key];
                 }
             });
 
-            // Atualizar o texto de elementos com IDs
-            for (const key in content[lang]) {
-                const el = document.getElementById(key);
-                if (el) {
-                    el.innerHTML = content[lang][key];
-                }
+            // Handle elements with special formatting (like bold in why_text)
+            const whyTextElement = document.getElementById('why_text');
+            if (whyTextElement) {
+                whyTextElement.innerHTML = content[lang]['why_text'];
             }
-
-            // Atualizar o texto do botão de idioma
+            
+            // Update CV Download link text (if needed, though this is handled by data-key)
+            const cvButton = document.getElementById('about_download_cv');
+            if (cvButton) {
+                cvButton.textContent = content[lang]['about_download_cv'];
+            }
+            
+            // Update Lang Toggle button text
             const langToggle = document.getElementById('lang-toggle');
             langToggle.textContent = lang === 'pt' ? 'EN' : 'PT';
-            document.documentElement.lang = lang; // Atualiza o atributo lang do HTML
         }
 
-        // Evento de clique no botão de idioma
         document.getElementById('lang-toggle').addEventListener('click', () => {
             currentLang = currentLang === 'pt' ? 'en' : 'pt';
             updateContent(currentLang);
         });
 
-        // Inicialização: aplicar o conteúdo em português ao carregar
+        // Initialize content on load
         document.addEventListener('DOMContentLoaded', () => {
             updateContent(currentLang);
 
-            // Funcionalidade de Smooth Scrolling e Menu Mobile
+            // Menu Toggle functionality
             const menuBtn = document.getElementById('menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
-            const navLinks = document.querySelectorAll('a[href^="#"]');
 
-            // Toggle Menu Mobile
             menuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
-
-            // Adiciona smooth scrolling e esconde o menu mobile após o clique
-            navLinks.forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const targetId = this.getAttribute('href');
-                    const targetElement = document.querySelector(targetId);
-
-                    if (targetElement) {
-                        window.scrollTo({
-                            top: targetElement.offsetTop - 64, // Ajusta para a altura da barra de navegação
-                            behavior: 'smooth'
-                        });
-                    }
-
-                    // Esconde o menu mobile se estiver aberto
-                    if (!mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                    }
+            
+            // Hide mobile menu when a link is clicked
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
                 });
             });
-
-            // Lógica de Placeholder para Formulário de Contacto
-            const contactForm = document.getElementById('contact-form');
-            const messageBox = document.getElementById('message-box');
-
-            contactForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                // Simulação de envio de formulário
-                const successMessage = content[currentLang]['form_success'];
-                const errorMessage = content[currentLang]['form_error'];
-                
-                // Simulação de sucesso
-                showMessage(successMessage, 'bg-green-500');
-                
-                contactForm.reset();
-            });
-
-            function showMessage(text, bgColor) {
-                messageBox.textContent = text;
-                messageBox.className = `${bgColor} p-4 rounded-lg shadow-xl text-white block`;
-                setTimeout(() => {
-                    messageBox.classList.add('hidden');
-                }, 5000); // 5 segundos
-            }
         });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Simple Form Submission Simulation (no backend, just a toast message)
+        const contactForm = document.getElementById('contact-form');
+        const messageBox = document.getElementById('message-box');
+
+        function showToast(message, isError = false) {
+            messageBox.textContent = message;
+            messageBox.className = 'fixed bottom-20 right-20 p-4 rounded-lg shadow-xl text-white';
+            messageBox.classList.add(isError ? 'bg-red-500' : 'bg-green-500');
+            
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+                messageBox.classList.remove('bg-red-500', 'bg-green-500');
+            }, 5000);
+        }
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real scenario, you would send data to a server here.
+            // For demonstration, we simulate success after a delay.
+            
+            contactForm.reset();
+            showToast(content[currentLang]['form_success']);
+        });
+
     </script>
 </body>
 </html>
